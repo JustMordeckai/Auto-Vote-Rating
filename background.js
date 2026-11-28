@@ -1,16 +1,44 @@
 // noinspection ES6MissingAwait
 
-const state = self.serviceWorker.state
+// Chrome runs this file as a service worker, Firefox as an event page (background.scripts in manifest.json).
+// Both are unloaded when idle, and 'activated' tells a wake up apart from a fresh start of the browser or the extension.
+// An event page has no service worker state, storage.session gives the same answer: it outlives the page being
+// unloaded but not a browser restart or an extension reload.
+const backgroundState = self.serviceWorker
+    ? Promise.resolve(self.serviceWorker.state)
+    : chrome.storage.session.get('backgroundStarted').then(async ({backgroundStarted}) => {
+        await chrome.storage.session.set({backgroundStarted: true})
+        return backgroundStarted ? 'activated' : 'installing'
+    })
 
-importScripts('libs/idb.umd.js')
-importScripts('projects.js')
-importScripts('main.js')
+if (self.importScripts) {
+    importScripts('libs/idb.umd.js')
+    importScripts('projects.js')
+    importScripts('main.js')
 
-// TODO отложенный importScripts пока не работают, подробнее https://bugs.chromium.org/p/chromium/issues/detail?id=1198822
-self.addEventListener('install', () => {
-    importScripts('libs/linkedom.js')
-    importScripts('scripts/mcserver-list.eu_silentvote.js', 'scripts/misterlauncher.org_silentvote.js', 'scripts/serverpact.com_silentvote.js', 'scripts/genshindrop.com_silentvote.js')
-})
+    // TODO отложенный importScripts пока не работают, подробнее https://bugs.chromium.org/p/chromium/issues/detail?id=1198822
+    self.addEventListener('install', () => {
+        importScripts('libs/linkedom.js')
+        importScripts('scripts/mcserver-list.eu_silentvote.js', 'scripts/misterlauncher.org_silentvote.js', 'scripts/serverpact.com_silentvote.js', 'scripts/genshindrop.com_silentvote.js')
+    })
+}
+
+// An event page has no importScripts, the scripts are appended to the page instead
+async function loadScripts(...paths) {
+    if (self.importScripts) {
+        importScripts(...paths)
+        return
+    }
+    for (const path of paths) {
+        await new Promise((resolve, reject) => {
+            const script = document.createElement('script')
+            script.src = path
+            script.onload = resolve
+            script.onerror = () => reject(new Error('Could not load ' + path))
+            document.head.append(script)
+        })
+    }
+}
 
 //Текущие fetch запросы
 // noinspection ES6ConvertVarToLetConst
@@ -365,7 +393,7 @@ async function groupTabs(tab) {
 
 async function silentVote(project) {
     if (!self.DOMParser) {
-        importScripts('libs/linkedom.js')
+        await loadScripts('libs/linkedom.js')
     }
     try {
         if (project.rating === 'Custom') {
@@ -379,8 +407,8 @@ async function silentVote(project) {
             return
         }
 
-        if (!self['silentVote' + project.rating]) {
-            importScripts('scripts/' + (project.ratingMain || project.rating) + '_silentvote.js')
+        if (!self['silentVote_' + (project.ratingMain || project.rating)]) {
+            await loadScripts('scripts/' + (project.ratingMain || project.rating) + '_silentvote.js')
         }
 
         await self['silentVote_' + (project.ratingMain || project.rating)](project)
@@ -747,27 +775,27 @@ const webNavigationOnErrorOccurredListener = async function (details) {
 function updateListeners(enable) {
     if (settings?.debug) console.log('Регистрация слушателей, включение', enable, 'openedProjects.size', openedProjects.size, 'openedProjects', openedProjects)
     if (enable) {
-        if (!chrome.webNavigation.onErrorOccurred.hasListeners()) {
+        if (!chrome.webNavigation.onErrorOccurred.hasListener(webNavigationOnErrorOccurredListener)) {
             if (settings?.debug) console.log('Регистрация слушателя webNavigation.onErrorOccurred')
             chrome.webNavigation.onErrorOccurred.addListener(webNavigationOnErrorOccurredListener)
         }
-        if (!chrome.webNavigation.onCommitted.hasListeners()) {
+        if (!chrome.webNavigation.onCommitted.hasListener(webNavigationOnCommittedListener)) {
             if (settings?.debug) console.log('Регистрация слушателя webNavigation.onCommitted')
             chrome.webNavigation.onCommitted.addListener(webNavigationOnCommittedListener)
         }
-        if (!chrome.webNavigation.onCompleted.hasListeners()) {
+        if (!chrome.webNavigation.onCompleted.hasListener(webNavigationOnCompletedListener)) {
             if (settings?.debug) console.log('Регистрация слушателя webNavigation.onCompleted')
             chrome.webNavigation.onCompleted.addListener(webNavigationOnCompletedListener)
         }
-        if (!chrome.tabs.onRemoved.hasListeners()) {
+        if (!chrome.tabs.onRemoved.hasListener(tabsOnRemovedListener)) {
             if (settings?.debug) console.log('Регистрация слушателя tabs.onRemoved')
             chrome.tabs.onRemoved.addListener(tabsOnRemovedListener)
         }
-        if (!chrome.webRequest.onCompleted.hasListeners()) {
+        if (!chrome.webRequest.onCompleted.hasListener(webRequestOnCompletedListener)) {
             if (settings?.debug) console.log('Регистрация слушателя webRequest.onCompleted')
             chrome.webRequest.onCompleted.addListener(webRequestOnCompletedListener, {urls: ['<all_urls>']})
         }
-        if (!chrome.webRequest.onErrorOccurred.hasListeners()) {
+        if (!chrome.webRequest.onErrorOccurred.hasListener(webRequestOnErrorOccurredListener)) {
             if (settings?.debug) console.log('Регистрация слушателя webRequest.onErrorOccurred')
             chrome.webRequest.onErrorOccurred.addListener(webRequestOnErrorOccurredListener, {urls: ['<all_urls>']})
         }
@@ -999,7 +1027,10 @@ async function onRuntimeMessage(request, sender, sendResponse) {
 
 async function triggerTimer(name, sender, fakeId) {
     try {
-        await chrome.tabs.sendMessage(sender.tab.id, {HackTimer: true, fakeId}, {documentId: sender.documentId, frameId: sender.frameId});
+        const options = {frameId: sender.frameId}
+        // Firefox does not always give the sender a documentId
+        if (sender.documentId) options.documentId = sender.documentId
+        await chrome.tabs.sendMessage(sender.tab.id, {HackTimer: true, fakeId}, options);
     } catch (error) {
         if (name === 'setInterval') clearInterval(fakeIdToId[fakeId]);
         delete fakeIdToId[fakeId];

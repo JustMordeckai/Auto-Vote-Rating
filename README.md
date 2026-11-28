@@ -42,6 +42,23 @@ Auto-Vote-Rating is a browser extension that automates voting for your favorite 
    - Select the extracted folder
    - The extension should now appear in your browser toolbar
 
+### For Firefox (140 or newer)
+
+The same package works in Firefox and in browsers built on it (Zen, LibreWolf, Floorp...).
+
+1. **Download the extension**
+   - Download and extract the latest `Auto-Vote-Rating-v*.zip` from [Releases](https://github.com/JustMordeckai/Auto-Vote-Rating/releases)
+
+2. **Load it as a temporary add-on**
+   - Navigate to `about:debugging#/runtime/this-firefox`
+   - Click "Load Temporary Add-on..." and pick the `manifest.json` file of the extracted folder
+
+3. **Allow access to the rating sites**
+   - Firefox does not grant optional site access at install time, so the extension asks for it when you add a server
+   - It can also be turned on by hand in `about:addons` → Auto Vote Rating → Permissions
+
+A temporary add-on is removed when Firefox closes. Keeping it installed requires a version signed by Mozilla.
+
 ## 📖 Quick Start
 
 1. **Add a Server**

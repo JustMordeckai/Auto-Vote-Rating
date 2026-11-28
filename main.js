@@ -102,7 +102,7 @@ async function initializeConfig(background, version) {
 
     if (!background) return
 
-    if (state !== 'activated') {
+    if (await backgroundState !== 'activated') {
         console.log(chrome.i18n.getMessage('start', chrome.runtime.getManifest().version))
 
         if (openedProjects.size > 0) {

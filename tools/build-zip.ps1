@@ -75,6 +75,7 @@ try {
     # Fail here rather than after uploading a package with a broken reference
     $referenced = @()
     if ($manifest.background.service_worker) { $referenced += $manifest.background.service_worker }
+    if ($manifest.background.scripts) { $referenced += $manifest.background.scripts }
     if ($manifest.icons) { $referenced += $manifest.icons.PSObject.Properties.Value }
     foreach ($resource in $manifest.web_accessible_resources) { $referenced += $resource.resources }
 

@@ -86,6 +86,8 @@ if (manifest) {
 
     const referenced = []
     if (manifest.background?.service_worker) referenced.push(manifest.background.service_worker)
+    // Firefox runs the background as an event page from this list, Chrome ignores it
+    if (manifest.background?.scripts) referenced.push(...manifest.background.scripts)
     if (manifest.icons) referenced.push(...Object.values(manifest.icons))
     for (const resource of manifest.web_accessible_resources ?? []) referenced.push(...resource.resources)
     for (const reference of referenced) {
