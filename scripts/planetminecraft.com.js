@@ -3,11 +3,20 @@ const TOS_DIALOG_SELECTOR = 'div[role="dialog"]:not([class*="fc-"])'
 let submitted = false
 
 async function vote(first) {
-    if (document.querySelector('#center > div > section.sv-result.is-success > div.sv-result-body > p') != null && document.querySelector('#center > div > section.sv-result.is-success > div.sv-result-body > p').textContent.includes('Thanks for helping them climb.')) {
-        chrome.runtime.sendMessage({successfully: true})
-        return
-    } else if (document.querySelector('#center > div > section.sv-result.is-success > div.sv-result-body > p') != null && document.querySelector('#center > div > section.sv-result.is-success > div.sv-result-body > p').textContent.includes('You\'ve voted today.')) {
-        chrome.runtime.sendMessage({later: true})
+    // After the redesign the vote result is a section.sv-result: .is-success after a vote, .is-waiting until the next reset
+    const result = document.querySelector('.sv-result')
+    if (result != null) {
+        const text = result.textContent.toLowerCase()
+        // The success page may also mention that the user voted today, so the thanks come first
+        if (text.includes('thanks for') || text.includes('thank you for')) {
+            chrome.runtime.sendMessage({successfully: nextVoteTime() ?? true})
+        } else if (text.includes('voted today') || text.includes('already voted') || result.classList.contains('is-waiting')) {
+            chrome.runtime.sendMessage({later: nextVoteTime() ?? true})
+        } else if (result.classList.contains('is-success')) {
+            chrome.runtime.sendMessage({successfully: nextVoteTime() ?? true})
+        } else {
+            chrome.runtime.sendMessage({message: result.innerText.trim(), ignoreReport: true})
+        }
         return
     }
 
@@ -42,6 +51,13 @@ async function vote(first) {
         return
     }
 
+    const form = document.querySelector('#submit_vote_form')
+    const submit = form?.querySelector('button[type="submit"], input[type="submit"]')
+    if (submit == null) {
+        chrome.runtime.sendMessage({errorVoteNoElement: 'Vote form not found'})
+        return
+    }
+
     // The rating replaced reCAPTCHA with an invisible Cloudflare Turnstile which solves itself,
     // so instead of waiting for a captchaPassed message we wait for the token it writes into the form
     const turnstileField = document.querySelector('#submit_vote_form input[name="cf-turnstile-response"]')
@@ -52,10 +68,13 @@ async function vote(first) {
     }
 
     const project = await getProject()
-    if (document.querySelector('#sv-mcname') != null) {
-        document.querySelector('#sv-mcname').value = project.nick
+    // The nick field is no longer a direct child of the form
+    const nick = form.querySelector('input[name="mcname"]')
+    if (nick != null) {
+        nick.value = project.nick
     } else {
-        console.warn('Не удалось найти поле для никнейма, возможно это голосование без награды')
+        // Servers without vote rewards have no nick field
+        console.warn('Nick field not found, this server probably gives no vote reward')
     }
 
     if ((turnstileField != null || turnstileWidget != null) && !(turnstileField?.value.length > 0)) {
@@ -65,5 +84,12 @@ async function vote(first) {
     // vote() can be called a second time when the captcha reports itself as solved
     if (submitted) return
     submitted = true
-    document.querySelector('#submit_vote_form button.captcha_submit').click()
+    submit.click()
+}
+
+// The page gives the next daily reset (midnight ET) as a unix timestamp
+function nextVoteTime() {
+    const reset = Number(document.querySelector('[data-vote-reset]')?.getAttribute('data-vote-reset'))
+    if (!(reset * 1000 > Date.now())) return null
+    return reset * 1000 + 60000
 }
