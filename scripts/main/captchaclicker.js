@@ -150,7 +150,8 @@ function run() {
             }
         }, 1000)
     } else if (window.location.href.match(/https:\/\/challenges.cloudflare.com\/*/)) {
-        const body = chrome.dom.openOrClosedShadowRoot(document.body)
+        // chrome.dom is Chrome only, Firefox exposes the same thing to content scripts as element.openOrClosedShadowRoot
+        const body = chrome.dom?.openOrClosedShadowRoot ? chrome.dom.openOrClosedShadowRoot(document.body) : document.body.openOrClosedShadowRoot
         //Если требуется ручное прохождение капчи CloudFlare
         const timer7 = setInterval(()=> {
             if (body.querySelector('#cf-norobot-container')) {

@@ -2,7 +2,13 @@
 	"short_name": "AVR",
 	"author": "JustMordeckai (Original: Serega007)",
 	"background": {
-		"service_worker": "background.js"
+		"service_worker": "background.js",
+		"scripts": [
+			"libs/idb.umd.js",
+			"projects.js",
+			"main.js",
+			"background.js"
+		]
 	},
 	"description": "__MSG_appDesc__",
 	"manifest_version": 3,
@@ -26,6 +32,7 @@
 		"alarms",
 		"unlimitedStorage",
 		"scripting",
+		"storage",
 		"tabGroups",
 		"idle"
 	],
@@ -54,6 +61,17 @@
 		}
 	],
 	"version": "1.4.8",
-	"minimum_chrome_version": "105.0",
+	"minimum_chrome_version": "121.0",
+	"browser_specific_settings": {
+		"gecko": {
+			"id": "auto-vote-rating@justmordeckai",
+			"strict_min_version": "140.0",
+			"data_collection_permissions": {
+				"required": [
+					"none"
+				]
+			}
+		}
+	},
 	"default_locale": "en"
 }
