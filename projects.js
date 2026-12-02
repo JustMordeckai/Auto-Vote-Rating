@@ -256,7 +256,7 @@ var allProjects = {
     'minecraft-server-list.com': {
         pageURL: (project) => 'https://minecraft-server-list.com/server/' + project.id + '/',
         voteURL: (project) => 'https://minecraft-server-list.com/server/' + project.id + '/vote/',
-        projectName: (doc) => doc.querySelector('.server-heading > a').textContent,
+        projectName: (doc) => doc.querySelector('.m-sp-title h1, .server-heading > a').textContent,
         exampleURL: () => ['https://minecraft-server-list.com/server/', '292028', '/vote/'],
         parseURL: (url) => ({id: url.pathname.split('/')[2]}),
         timeout: () => ({hour: 23})
