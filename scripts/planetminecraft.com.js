@@ -3,10 +3,10 @@ const TOS_DIALOG_SELECTOR = 'div[role="dialog"]:not([class*="fc-"])'
 let submitted = false
 
 async function vote(first) {
-    if (document.querySelector('#center > div > h1') != null && document.querySelector('#center > div > h1').textContent.includes('Successfully voted')) {
+    if (document.querySelector('#center > div > section.sv-result.is-success > div.sv-result-body > p') != null && document.querySelector('#center > div > section.sv-result.is-success > div.sv-result-body > p').textContent.includes('Thanks for helping them climb.')) {
         chrome.runtime.sendMessage({successfully: true})
         return
-    } else if (document.querySelector('#center > div > h1') != null && document.querySelector('#center > div > h1').textContent.includes('You already voted')) {
+    } else if (document.querySelector('#center > div > section.sv-result.is-success > div.sv-result-body > p') != null && document.querySelector('#center > div > section.sv-result.is-success > div.sv-result-body > p').textContent.includes('You\'ve voted today.')) {
         chrome.runtime.sendMessage({later: true})
         return
     }
@@ -52,8 +52,8 @@ async function vote(first) {
     }
 
     const project = await getProject()
-    if (document.querySelector('#submit_vote_form > input[name="mcname"]') != null) {
-        document.querySelector('#submit_vote_form > input[name="mcname"]').value = project.nick
+    if (document.querySelector('#sv-mcname') != null) {
+        document.querySelector('#sv-mcname').value = project.nick
     } else {
         console.warn('Не удалось найти поле для никнейма, возможно это голосование без награды')
     }
@@ -65,5 +65,5 @@ async function vote(first) {
     // vote() can be called a second time when the captcha reports itself as solved
     if (submitted) return
     submitted = true
-    document.querySelector('#submit_vote_form > input[type="submit"]').click()
+    document.querySelector('#submit_vote_form button.captcha_submit').click()
 }
