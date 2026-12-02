@@ -50,17 +50,51 @@ async function vote(first) {
         }
     }
 
-    document.querySelector('button#vote-button').click()
-
     const project = await getProject()
 
-    const textInputRef = document.querySelector('div.ant-modal-body input[type="text"]')
-    const prototype = Object.getPrototypeOf(textInputRef)
-    const prototypeValueSetter = Object.getOwnPropertyDescriptor(prototype, 'value').set
+    // The vote window is rendered a moment after the click, and its Vote button stays disabled until a nick is typed
+    const openButton = await waitForElement('button#vote-button')
+    if (openButton == null) {
+        chrome.runtime.sendMessage({errorVoteNoElement: 'Vote button not found'})
+        return
+    }
+    openButton.click()
+    const textInputRef = await waitForElement('div.ant-modal-body input[type="text"]')
+    if (textInputRef == null) {
+        // An ad blocker detected by the site replaces the nick field with a Microsoft login
+        const adBlockNotice = [...document.querySelectorAll('div.ant-modal-body span')].find(span => span.textContent.includes('using an ad blocker'))
+        if (adBlockNotice != null) {
+            chrome.runtime.sendMessage({message: adBlockNotice.textContent.trim(), ignoreReport: true})
+        } else {
+            chrome.runtime.sendMessage({errorVoteNoElement: 'Vote window not found'})
+        }
+        return
+    }
+
+    // The field is a React controlled input, its value has to go through the native setter to be seen
+    const prototypeValueSetter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set
     prototypeValueSetter.call(textInputRef, project.nick)
     textInputRef.dispatchEvent(new Event('input', { bubbles: true }))
 
-    document.querySelector('div.ant-modal-body button.ant-btn').click()
+    const voteButton = await waitForElement('div.ant-modal-body button[aria-label="Vote for the Server"]:not([disabled]), div.ant-modal-body button.ant-btn-primary:not([disabled])')
+    if (voteButton == null) {
+        chrome.runtime.sendMessage({errorVoteNoElement: 'Vote button not found or still disabled'})
+        return
+    }
+    voteButton.click()
+}
+
+function waitForElement(selector, ticks = 30) {
+    return new Promise(resolve => {
+        let count = 0
+        const timer = setInterval(() => {
+            const element = document.querySelector(selector)
+            if (element != null || ++count >= ticks) {
+                clearInterval(timer)
+                resolve(element)
+            }
+        }, 500)
+    })
 }
 
 const timer = setInterval(() => {
