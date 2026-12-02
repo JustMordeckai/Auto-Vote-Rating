@@ -1,30 +1,6 @@
 async function vote(first) {
     if (first === false) return
 
-    //Дожидаемся полной загрузки сайта
-    if (document.querySelector('div.chakra-spinner')) {
-        await new Promise(resolve => {
-            const timer = setInterval(() => {
-                if (!document.querySelector('div.chakra-spinner')) {
-                    clearInterval(timer)
-                    resolve()
-                }
-            }, 100)
-        })
-    }
-
-    const login = findElement('a', ['login to vote'])
-    if (login != null) {
-        login.click()
-        return
-    }
-
-    const login2 = findElement('a', ['login'])
-    if (login2 != null) {
-        login2.click()
-        return
-    }
-
     let finished = false
     let timer1, timer2, reloadTimer
     function finish(request) {
@@ -33,15 +9,15 @@ async function vote(first) {
         clearInterval(timer1)
         clearInterval(timer2)
         clearTimeout(reloadTimer)
-        chrome.runtime.sendMessage(request)
+        if (request) chrome.runtime.sendMessage(request)
     }
 
     let countAlreadyVoted = 0
     timer1 = setInterval(() => {
         try {
-            const result = findElement('h1, h2, h3, p, [role="alert"], [role="status"]', ['thanks for voting', 'thank you for voting', 'already voted', 'something went wrong'])
+            const result = findElement('h1, h2, h3, p, [role="alert"], [role="status"]', ['thanks for voting', 'already voted', 'something went wrong'])
             if (result != null) {
-                if (/thank(s| you) for voting/i.test(result.textContent)) {
+                if (result.textContent.toLowerCase().includes('thanks for voting')) {
                     finish({successfully: true})
                 } else if (result.textContent.toLowerCase().includes('already voted')) {
                     if (countAlreadyVoted > 15) {
@@ -59,7 +35,7 @@ async function vote(first) {
                 }
             }
         } catch (e) {
-            clearInterval(timer1)
+            finish()
             throwError(e)
         }
     }, 1000)
@@ -71,7 +47,19 @@ async function vote(first) {
     timer2 = setInterval(() => {
         try {
             const vote = findElement('button', ['vote'])
-            if (!vote) return
+            if (!vote) {
+                const loginRequired = [...document.querySelectorAll('h1, h2, h3, [role="heading"]')].some(heading =>
+                    heading.textContent.trim() === 'You must be logged in to vote.')
+                if (!loginRequired) return
+
+                const login = [...document.querySelectorAll('button:enabled')].find(button =>
+                    button.textContent.trim() === 'Login' && isVisibleElement(button))
+                if (!login) return
+
+                finish()
+                login.click()
+                return
+            }
             if (!vote.disabled) {
                 for (let i = 0; i < 20; i++) {
                     triggerMouseEvent(document, 'mousedown')
@@ -87,7 +75,7 @@ async function vote(first) {
                 clearInterval(timer2)
             }
         } catch (e) {
-            clearInterval(timer2)
+            finish()
             throwError(e)
         }
     }, 1000)
