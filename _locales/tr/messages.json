@@ -1,0 +1,1144 @@
+{
+  "appName": {
+    "message": "Auto Vote Rating",
+    "description": "Uygulamanın web mağazasında görüntülenen başlığı."
+  },
+  "appDesc": {
+    "message": "Projeler veya oyun sunucuları için oy sitelerinde otomatik oylama",
+    "description": "Uygulamanın web mağazasında görüntülenen açıklaması."
+  },
+  "addButton": {
+    "message": "Ekle",
+    "description": "Buton. Ekle"
+  },
+  "help": {
+    "message": "Hakkında",
+    "description": "Buton. Hakkında"
+  },
+  "fastAdd": {
+    "message": "Hızlı ekle",
+    "description": "Bildirim. Hızlı ekle"
+  },
+  "load": {
+    "message": "Yükleniyor...",
+    "description": "Bildirim. Yükleme mesajı"
+  },
+  "addedButton": {
+    "message": "Eklendi",
+    "description": "Buton. Eklendi"
+  },
+  "optionsButton": {
+    "message": "Seçenekler",
+    "description": "Buton. Seçenekler"
+  },
+  "addTitle": {
+    "message": "Yeni bir proje ekleme",
+    "description": "Başlık. Ekle"
+  },
+  "yourNick": {
+    "message": "Kullanıcı adınız",
+    "description": "Etiket. Kullanıcı adı"
+  },
+  "enterNick": {
+    "message": "Kullanıcı adınızı girin",
+    "description": "Giriş. Kullanıcı adınızı girin"
+  },
+  "enterNickOptional": {
+    "message": "Kullanıcı adınızı girin (isteğe bağlı)"
+  },
+  "siteTop": {
+    "message": "Değerlendirme sayfası",
+    "description": "Etiket. Değerlendirme sayfası"
+  },
+  "selectTop": {
+    "message": "Sayfa seçin",
+    "description": "Giriş. Sayfa seçin"
+  },
+  "custom": {
+    "message": "Özel",
+    "description": "Giriş. Özel"
+  },
+  "optionsExtension": {
+    "message": "Uzantı seçenekleri",
+    "description": "Başlık. Seçenekler"
+  },
+  "settings": {
+    "message": "Ayarlar",
+    "description": "Etiket. Ayarlar"
+  },
+  "disabledNotifStart": {
+    "message": "Oylama başlangıç bildirimlerini devre dışı bırak",
+    "description": "Onay kutusu. Oylama başlangıç bildirimleri"
+  },
+  "disabledNotifInfo": {
+    "message": "Başarılı oylama bildirimlerini devre dışı bırak",
+    "description": "Onay kutusu. Başarı bildirimleri"
+  },
+  "disabledNotifWarn": {
+    "message": "Uyarı bildirimlerini devre dışı bırak",
+    "description": "Onay kutusu. Uyarı bildirimleri"
+  },
+  "disabledNotifWarnTooltip": {
+    "message": "Örneğin, zaten oy verdiğinize dair bir bildirim (uzantı proje için oy vermeye çalıştığında ama siz zaten kendiniz oy verdiğinizde)",
+    "description": "1234 :) (İpucu. Uyarı bildirimlerini devre dışı bırakma seçeneği için ipucu)"
+  },
+  "disabledNotifError": {
+    "message": "Hata bildirimlerini devre dışı bırak",
+    "description": "Onay kutusu. Hata bildirimleri"
+  },
+  "disabledCheckInternet": {
+    "message": "İnternet bağlantısı kontrolünü devre dışı bırak"
+  },
+  "disabledOneVote": {
+    "message": "Birden fazla sitede aynı anda (eş zamanlı) oylamayı devre dışı bırak"
+  },
+  "disabledFocusedTab": {
+    "message": "Odaklanılmış sekme"
+  },
+  "disabledFocusedTabTooltip": {
+    "message": "Bir sekme açıldığında otomatik olarak ona geçer"
+  },
+  "disabledWarnCaptcha": {
+    "message": "Captcha'nın manuel olarak çözülmesi gerektiği bildirimlerini devre dışı bırak"
+  },
+  "disabledWarnCaptchaTooltip": {
+    "message": "Captcha'nın manuel olarak çözülmesi gerektiğine dair bildirimleri ve kayıtlarını (log) devre dışı bırakır"
+  },
+  "disabledClickCaptcha": {
+    "message": "\"Ben robot değilim\"e tıklama"
+  },
+  "disabledClickCaptchaTooltip": {
+    "message": "Uzantı, reCAPTCHA veya hCaptcha'da \"Ben robot değilim\" kutusuna tıklamaz; bu, captcha'nız otomatik olarak çözülüyorsa gereklidir"
+  },
+  "disabledDebug": {
+    "message": "Hata ayıklama"
+  },
+  "debugTooltip": {
+    "message": "Bunu yalnızca geliştirici sizden istediyse etkinleştirin"
+  },
+  "disableCloseTabsOnSuccess": {
+    "message": "Oylama başarıyla tamamlandığında sekmeleri kapatmayı devre dışı bırak"
+  },
+  "disableCloseTabsOnError": {
+    "message": "Oylama başarısız olduğunda sekmeleri kapatmayı devre dışı bırak"
+  },
+  "disableCheckProjects": {
+    "message": "Kontrolü devre dışı bırak",
+    "description": "Onay kutusu. Proje eklerken kontrolü devre dışı bırak"
+  },
+  "disableCheckProjectsTooltip": {
+    "message": "Bu kontrolün devre dışı bırakılması önerilmez; uzantıda hatalara yol açabilir ve otomatik oylama sürecini bozabilir. Bu ayar, proje eklerken yapılan kontrolü, MCRate kontrolünü (orada günde yalnızca bir kez oy kullanabilirsiniz) ve VK yetkilendirmesini devre dışı bırakır. Bu ayar yapılandırma kaydedilirken saklanmaz",
+    "description": "İpucu. Proje eklerken kontrolü devre dışı bırak"
+  },
+  "priority": {
+    "message": "Önceliğe ekle",
+    "description": "Onay kutusu. Öncelik"
+  },
+  "priorityTooltip": {
+    "message": "Bu seçenek etkinleştirildiğinde ve bir proje eklendiğinde, proje öncelikli olur ve 10 dakikalık gecikme olmadan ilk olarak oylanır",
+    "description": "İpucu. Öncelik"
+  },
+  "enabledSilentVote": {
+    "message": "Oylama modu",
+    "description": "Etiket. Oylama modu"
+  },
+  "enabledSilentVoteTooltip": {
+    "message": "Sessiz mod (Önerilen) - Hiçbir sekme açmadan tamamen arka planda oy verir. Emülasyon modu - Gerçek bir kullanıcıyı taklit eder, bir sekme açar ve oy verme butonuna tıklar; tarayıcıda en az bir açık sekme bırakmanız önerilir, aksi halde tarayıcı diğer pencerelerin üstünde açılabilir ve rahatsızlık verebilir.",
+    "description": "İpucu. Sessiz oylama"
+  },
+  "enabledSilentVoteSilent": {
+    "message": "Sessiz mod",
+    "description": "Giriş. Mod."
+  },
+  "enabledSilentVoteNoSilent": {
+    "message": "Emülasyon modu",
+    "description": "Giriş. Mod."
+  },
+  "cooldown": {
+    "message": "1 sıralama için projeler arası bekleme süresi",
+    "description": "Etiket. Bekleme süresi girişi"
+  },
+  "cooldownError": {
+    "message": "Hata durumunda bekleme süresi (ms)"
+  },
+  "setCooldown": {
+    "message": "Ayarla",
+    "description": "Buton. Bekleme süresini ayarla"
+  },
+  "settingsFile": {
+    "message": "Dışa/İçe Aktar",
+    "description": "Etiket. Dışa/İçe Aktar"
+  },
+  "importSettings": {
+    "message": "Ayarları içe aktar",
+    "description": "Buton. İçe aktar"
+  },
+  "exportSettings": {
+    "message": "Ayarları dışa aktar",
+    "description": "Buton. Dışa aktar"
+  },
+  "exportLogs": {
+    "message": "Günlükleri dışa aktar",
+    "description": "Buton. Dışa aktar"
+  },
+  "addedProjects": {
+    "message": "Eklenen projeler listesi",
+    "description": "Başlık. Eklenen projeler"
+  },
+  "notAddedAll": {
+    "message": "Buraya henüz hiçbir şey eklemediniz"
+  },
+  "notAdded": {
+    "message": "Bu oylama sayfasına henüz hiçbir proje eklemediniz!",
+    "description": "Bildirim. Henüz proje eklemediniz"
+  },
+  "notAvailableInSilent": {
+    "message": "Bu, varsayılan olarak sessiz modda kullanılamaz!",
+    "description": "Bildirim. Sessiz modda kullanılamaz"
+  },
+  "supportDev": {
+    "message": "Geliştiriciyi destekle",
+    "description": "Bağlantı (Teşekkür et)"
+  },
+  "firstInstall": {
+    "message": "Uzantıyı yüklediğiniz için teşekkürler. Kullanmaya başlamadan önce yapılandırmalısınız!"
+  },
+  "firstSettings": {
+    "message": "Varsayılan ayarlar oluşturuluyor..."
+  },
+  "firstSettingsSave": {
+    "message": "Ayarlar başarıyla varsayılan olarak ayarlandı ve kaydedildi"
+  },
+  "settingsGen": {
+    "message": "Proje ayarları oluşturuldu"
+  },
+  "settingsUpdate": {
+    "message": "Varsayılan ayarlar güncelleniyor..."
+  },
+  "settingsUpdateEnd": {
+    "message": "Proje ayarları güncellendi"
+  },
+  "settingsUpdateEnd2": {
+    "message": "Ayarlar başarıyla varsayılan olarak ayarlandı ve kaydedildi"
+  },
+  "confirmDisableErrors": {
+    "message": "Hata bildirimlerini devre dışı bırakmak istediğinizden emin misiniz? Oylama sırasında bir sorun olursa uzantı her 5 dakikada bir yeniden oy vermeye çalışacaktır. Hataları almaz ve takip etmezseniz uzantı sonsuza kadar oy vermeye çalışabilir. Bu konuda dikkatli olun, istek spamı nedeniyle engellenebilirsiniz"
+  },
+  "confirmDisableCheckProjects": {
+    "message": "Proje eklerken doğrulamayı devre dışı bırakmak istediğinizden emin misiniz? Proje eklerken bir hata yaparsanız oylama başarısız olabilir"
+  },
+  "confirmPriority": {
+    "message": "Bu projeye öncelik vermek istediğinizden emin misiniz? Öncelik etkinleştirildiğinde, saatiniz tam olarak ayarlı değilse oylama gecikebilir. Doğru oylama için saati saniyesine kadar doğru ayarlayın ve değiştirmeyin"
+  },
+  "deleteButton": {
+    "message": "Sil"
+  },
+  "nextVote": {
+    "message": "Sonraki oy:"
+  },
+  "inPriority": {
+    "message": "Öncelikli"
+  },
+  "adding": {
+    "message": "Ekleniyor..."
+  },
+  "lets": {
+    "message": "Elbette!"
+  },
+  "alreadyAdded": {
+    "message": "Bu proje zaten eklenmiş"
+  },
+  "oneProjectFairTop": {
+    "message": "FairTop'ta aynı anda yalnızca bir proje için oy verebilirsiniz. Birden fazla projeye oy vermek için FairTop.in'in çerez kaydetmesine izin vermeyin (bunun nasıl yapılacağını Google'da aratabilirsiniz). Ardından gelişmiş ayarlardan proje eklerken kontrolü devre dışı bırakın ve bu projeyi tekrar eklemeyi deneyin. Proje ID'sine dikkat edin: kontrol devre dışı bırakıldığında uzantı var olmayan bir ID'ye sahip projeyi bile kabul eder."
+  },
+  "oneProject": {
+    "message": "$project$ sitesinde aynı anda yalnızca $count$ proje için oy verebilirsiniz",
+    "placeholders": {
+      "project": {
+        "content": "$1"
+      },
+      "count": {
+        "content": "$2"
+      }
+    }
+  },
+  "checkHasProject": {
+    "message": "Proje doğrulanıyor..."
+  },
+  "notConnectInternet": {
+    "message": "İnternet bağlantınız yok veya sayfaya ulaşılamıyor gibi görünüyor, ayrıntılar için konsola bakın"
+  },
+  "notFoundProjectCode": {
+    "message": "Böyle bir proje bulunamadı! HTTP yanıtı: $code$ Girilen ID'nin (ve varsa diğer parametrelerin) doğruluğunu kontrol edin",
+    "placeholders": {
+      "code": {
+        "content": "$1"
+      }
+    }
+  },
+  "notFoundProject": {
+    "message": "Böyle bir proje bulunamadı! Girilen ID'nin (ve varsa diğer parametrelerin) doğruluğunu kontrol edin"
+  },
+  "notFoundProjectRedirect": {
+    "message": "Bir yönlendirme gerçekleşti, büyük ihtimalle böyle bir proje yok! URL'yi kontrol edin: $url$ Ayrıca girilen ID'nin (ve varsa diğer parametrelerin) doğruluğunu kontrol edin",
+    "placeholders": {
+      "url": {
+        "content": "$1"
+      }
+    }
+  },
+  "notConnectInternetVPN": {
+    "message": "İnternet bağlantınız yok veya sayfaya ulaşılamıyor gibi görünüyor (Ukrayna'dan mı bağlanıyorsunuz? VPN'i etkinleştirin ve otomatik oylama sırasında açık tutun), ayrıntılar için konsola bakın"
+  },
+  "authButton": {
+    "message": "Giriş Yap"
+  },
+  "authVK": {
+    "message": "$project$ sitesinde oy vermek için VK ile yetkilendirme gerekiyor",
+    "placeholders": {
+      "project": {
+        "content": "$1"
+      }
+    }
+  },
+  "notConnect": {
+    "message": "$url$ adresine bağlanılamadı, HTTP yanıtı: $code$",
+    "placeholders": {
+      "url": {
+        "content": "$1"
+      },
+      "code": {
+        "content": "$2"
+      }
+    }
+  },
+  "checkHasProjectSuccess": {
+    "message": "Proje geçerli"
+  },
+  "checkAuthVK": {
+    "message": "VK yetkilendirmesi kontrol ediliyor..."
+  },
+  "checkAuthVKSuccess": {
+    "message": "VK yetkilendirmesi tamamlandı"
+  },
+  "addSuccess": {
+    "message": "Başarıyla eklendi"
+  },
+  "cooldownChanged": {
+    "message": "Değişikliklerin uygulanması için uzantıyı yeniden başlatmanız gerekir. Yeniden başlattıktan sonra ayarları tekrar açın. Uzantı yeniden başlatılsın mı?"
+  },
+  "storageError": {
+    "message": "Yapılandırma okunurken bir hata oluştu: $error$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "saving": {
+    "message": "Kaydediliyor..."
+  },
+  "storageErrorSave": {
+    "message": "Ayarlar kaydedilirken bir hata oluştu: $error$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "successSave": {
+    "message": "Ayarlar başarıyla kaydedildi"
+  },
+  "bodyFetch": {
+    "message": "Gövde isteği (Body fetch)"
+  },
+  "urlFetch": {
+    "message": "URL isteği (URL fetch)"
+  },
+  "delayFetch": {
+    "message": "Gecikme (ms)"
+  },
+  "name": {
+    "message": "Ad"
+  },
+  "enterName": {
+    "message": "Bir ad girin"
+  },
+  "exporting": {
+    "message": "Dışa aktarılıyor..."
+  },
+  "exportingEnd": {
+    "message": "Dışa aktarma başarıyla tamamlandı"
+  },
+  "importing": {
+    "message": "Ayarlar içe aktarılıyor..."
+  },
+  "importingEnd": {
+    "message": "İçe aktarma başarıyla tamamlandı"
+  },
+  "disableNotifInfo": {
+    "message": "Başarılı oylama bildirimleri devre dışı bırakıldı"
+  },
+  "disableNotifWarn": {
+    "message": "Uyarı bildirimleri devre dışı bırakıldı"
+  },
+  "disableNotifStart": {
+    "message": "Oylama başlangıç bildirimleri devre dışı bırakıldı"
+  },
+  "retry": {
+    "message": "Tekrar dene"
+  },
+  "successFastAdd": {
+    "message": "Uzantı başarıyla yapılandırıldı!"
+  },
+  "closeTab": {
+    "message": "Bu sekmeyi kapatmak istiyor musunuz?"
+  },
+  "closeTabButton": {
+    "message": "Sekmeyi kapat"
+  },
+  "projectIDTooltip": {
+    "message": ", proje sayfasının adres çubuğundan alınabilir, örneğin: "
+  },
+  "gameIDTooltip": {
+    "message": ", proje sayfasının adres çubuğundan alınabilir, örneğin: "
+  },
+  "listingIDTooltip": {
+    "message": ", proje sayfasının adres çubuğundan alınabilir, örneğin: "
+  },
+  "inputProjectID": {
+    "message": "ID girin"
+  },
+  "developers": {
+    "message": "Geliştiriciler:"
+  },
+  "developer": {
+    "message": "Geliştirici:"
+  },
+  "designer": {
+    "message": "Tasarımcı:"
+  },
+  "formerContributors": {
+    "message": "Önceki katkıda bulunanlar"
+  },
+  "currentMaintainer": {
+    "message": "Mevcut geliştirici"
+  },
+  "originalDeveloper": {
+    "message": "Orijinal geliştirici:"
+  },
+  "maintainedSince": {
+    "message": "Bu çatal (fork) 12 Kasım 2025 tarihinden beri sürdürülmektedir."
+  },
+  "archivedNote": {
+    "message": "Orijinal depo, sahibi tarafından 15 Eylül 2025 tarihinde arşivlendi (salt okunur)."
+  },
+  "itsFree": {
+    "message": "Uzantı tamamen ücretsizdir!"
+  },
+  "feedback": {
+    "message": "Herhangi bir sorunuz veya sorununuz varsa bizimle şu adresten iletişime geçmekten çekinmeyin: "
+  },
+  "feedback2": {
+    "message": "veya destek için: "
+  },
+  "feedback3": {
+    "message": "veya bana şu adresten ulaşın: "
+  },
+  "feedback4": {
+    "message": "veya hata takibi için:"
+  },
+  "dmDiscord": {
+    "message": "discord"
+  },
+  "dmChromeWebStore": {
+    "message": "Chrome Web Store"
+  },
+  "email": {
+    "message": "E-posta"
+  },
+  "internetRestored": {
+    "message": "İnternet bağlantısı geri geldi"
+  },
+  "internetDisconnected": {
+    "message": "Oylama başlatıldı ancak internet bağlantısı kesildi, geri gelmesi bekleniyor..."
+  },
+  "startedAutoVote": {
+    "message": "Otomatik oylama başlatılıyor"
+  },
+  "successAutoVote": {
+    "message": "Otomatik oylama başarılı"
+  },
+  "successAutoVoteWarn": {
+    "message": "Otomatik oylama başarılı, $warn$",
+    "placeholders": {
+      "warn": {
+        "content": "$1"
+      }
+    }
+  },
+  "alreadyVoted": {
+    "message": "Zaten oy verdiniz"
+  },
+  "alreadyVotedWarn": {
+    "message": "Zaten oy verdiniz, $warn$",
+    "placeholders": {
+      "warn": {
+        "content": "$1"
+      }
+    }
+  },
+  "errorOpenTab": {
+    "message": "Sekme açılırken hata oluştu: $error$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "errorAuthVK": {
+    "message": "VK yetkilendirmesi başarısız oldu! Bu hatayı düzeltmek için bu sefer manuel olarak oy verin"
+  },
+  "errorRedirected": {
+    "message": "Oylama hatası! Bilinmeyen bir sayfaya yönlendirildi: $url$ Bu URL'yi kontrol edin",
+    "placeholders": {
+      "url": {
+        "content": "$1"
+      }
+    }
+  },
+  "errorVote": {
+    "message": "Oylama hatası! HTTP yanıtı: $code$ URL: $url$",
+    "placeholders": {
+      "code": {
+        "content": "$1"
+      },
+      "url": {
+        "content": "$2"
+      }
+    }
+  },
+  "errorVoteNoElement": {
+    "message": "Hata! Gerekli bir öğe (buton veya giriş alanı) eksik görünüyor. Bildiklerimiz: $error$. Bu hatayı uzantı geliştiricisine bildirin",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "errorVoteNetwork": {
+    "message": "Oylama sırasında hata! Hata kodu: $code$ URL: $url$",
+    "placeholders": {
+      "code": {
+        "content": "$1"
+      },
+      "url": {
+        "content": "$2"
+      }
+    }
+  },
+  "errorNextVote": {
+    "message": "Bir sonraki oylama denemesi $minutes$ dakika içinde yapılacak",
+    "placeholders": {
+      "minutes": {
+        "content": "$1"
+      }
+    }
+  },
+  "timeStamp": {
+    "message": "zaman damgası ayarlandı:"
+  },
+  "projectID": {
+    "message": "Proje ID"
+  },
+  "firstAddSettings": {
+    "message": "Ek ayarlar oluşturuldu"
+  },
+  "secondBonus": {
+    "message": "$project$ sitesinde ödülü de almanız gerekiyor, bunu otomatikleştirelim mi?",
+    "placeholders": {
+      "project": {
+        "content": "$1"
+      }
+    }
+  },
+  "redirectedSecondBonus": {
+    "message": "$url$ adresine yönlendirildi ancak giriş yapmamış görünüyorsunuz veya başka bir sorun var. Bu URL'yi kontrol edin",
+    "placeholders": {
+      "url": {
+        "content": "$1"
+      }
+    }
+  },
+  "dailyBonus": {
+    "message": "Günlük bonus"
+  },
+  "donate": {
+    "message": "https://paypal.me/serega007ru"
+  },
+  "countVote": {
+    "message": "Günde kaç oy verilecek"
+  },
+  "requiresCaptcha": {
+    "message": "Captcha'nın manuel olarak çözülmesini gerekiyor"
+  },
+  "authSteam": {
+    "message": "Steam yetkilendirmesi gerektirir"
+  },
+  "privacyPass": {
+    "message": "hCaptcha için 5 ücretsiz captcha geçişi almak üzere "
+  },
+  "privacyPass2": {
+    "message": " uzantısını yükleyin"
+  },
+  "privacyPass3": {
+    "message": "Veya şu adrese kaydolun: "
+  },
+  "privacyPass4": {
+    "message": " ve talimatları izleyin. hCaptcha çerezlerini ayarladıktan sonra, tarayıcıda çerezleri düzenleyebilen herhangi bir uzantı yükleyin, örneğin "
+  },
+  "privacyPass5": {
+    "message": " ve hcaptcha.com alan adı için tüm çerezlerin geçerlilik süresini birkaç yıl uzatın"
+  },
+  "this": {
+    "message": "bu"
+  },
+  "randomize": {
+    "message": "Sonraki oyu rastgeleleştir"
+  },
+  "randomizeTooltip": {
+    "message": "Belirtilen sınırlar içinde bir sonraki oyun zamanı rastgele belirlenir; bu, esas olarak sunucu yöneticilerinin otomatik oylama kullandığınızı anlamasını zorlaştırmak için gereklidir"
+  },
+  "inRandomize": {
+    "message": "Rastgeleleştirildi"
+  },
+  "soon": {
+    "message": "Yakında..."
+  },
+  "inQueue": {
+    "message": "Oylama kuyruğunda..."
+  },
+  "now": {
+    "message": "Şu anda bir oylama yapılıyor..."
+  },
+  "timeout": {
+    "message": "Oy bekleme süresi doldu"
+  },
+  "chooseLang": {
+    "message": "Dil/bölge seçin"
+  },
+  "chooseGameURL": {
+    "message": "Oyun URL'sini girin veya listeden seçin"
+  },
+  "chooseListingURL": {
+    "message": "Liste URL'sini girin veya listeden seçin"
+  },
+  "idGame": {
+    "message": "Oyun ID"
+  },
+  "urlGame": {
+    "message": "Oyun URL"
+  },
+  "urlListing": {
+    "message": "Liste URL"
+  },
+  "stats": {
+    "message": "$project$ istatistikleri",
+    "placeholders": {
+      "project": {
+        "content": "$1"
+      }
+    }
+  },
+  "stats2": {
+    "message": "İstatistikler"
+  },
+  "statsSuccessVotes": {
+    "message": "Başarılı oylar"
+  },
+  "statsMonthSuccessVotes": {
+    "message": "Bu ayki başarılı oylar"
+  },
+  "statsLastMonthSuccessVotes": {
+    "message": "Geçen ayki başarılı oylar"
+  },
+  "statsErrorVotes": {
+    "message": "Hatalar"
+  },
+  "statsLaterVotes": {
+    "message": "'Zaten oy verdiniz' hataları"
+  },
+  "statsLastSuccessVote": {
+    "message": "Son başarılı oy"
+  },
+  "statsLastAttemptVote": {
+    "message": "Son oy denemesi"
+  },
+  "statsAdded": {
+    "message": "Eklendi"
+  },
+  "statsInstalled": {
+    "message": "Kuruldu"
+  },
+  "generalStats": {
+    "message": "Genel istatistikler"
+  },
+  "todayStats": {
+    "message": "Bugünkü istatistikler"
+  },
+  "selectTime": {
+    "message": "Hangi bekleme süresinin kullanılacağını seçin"
+  },
+  "timeoutMS": {
+    "message": "Son oydan itibaren bekleme süresi (ms)"
+  },
+  "timeoutHour": {
+    "message": "Belirli bir saatten sonra (günde bir kez)"
+  },
+  "timeoutWeek": {
+    "message": "Belirli bir zamandan sonra (haftada bir kez)"
+  },
+  "timeoutMonth": {
+    "message": "Belirli bir zamandan sonra (ayda bir kez)"
+  },
+  "chooseHour": {
+    "message": "Saati ayarla"
+  },
+  "chooseWeek": {
+    "message": "Haftanın gününü ayarla"
+  },
+  "chooseMonth": {
+    "message": "Günü ayarla (sayı)"
+  },
+  "advSettings": {
+    "message": "Gelişmiş ayarlar:"
+  },
+  "customTimeOut": {
+    "message": "Sonraki oy zamanını özelleştir (bekleme süresi)"
+  },
+  "lastDayMonth": {
+    "message": "Özel bekleme süresini yalnızca ayın son günü uygula"
+  },
+  "customTimeOut2": {
+    "message": "Özel bekleme süresi"
+  },
+  "lastDayMonth2": {
+    "message": "ayın son gününde"
+  },
+  "scheduleTime": {
+    "message": "Oy planla"
+  },
+  "discordLogIn": {
+    "message": "Discord botlarına oy vermek için giriş yapmış olmalısınız!"
+  },
+  "auth": {
+    "message": "Oy vermek için giriş yapın"
+  },
+  "emptySite": {
+    "message": "Görünüşe göre bu oy sitesi boş bir sayfa döndürdü"
+  },
+  "ordinalWorld": {
+    "message": "Dünya sıra numarası"
+  },
+  "ordinalWorldTooltip": {
+    "message": "Dünya sıra numarası, oylama sırasında seçilen dünyalar listesindeki sıra numarasıdır"
+  },
+  "requiredNick": {
+    "message": "Kullanıcı adı nerede? Steam yetkilendirme butonu yok, bu yüzden bir kullanıcı adı gerekli"
+  },
+  "alertCaptcha": {
+    "message": "Bu sıralama sayfasında uzantının geçemediği bir captcha var; manuel olarak çözmeniz gerekecek, uzantı sizi bu konuda bilgilendirecektir."
+  },
+  "additionURL": {
+    "message": "Ek parametreler (isteğe bağlı)"
+  },
+  "emptyError": {
+    "message": "Boş hata"
+  },
+  "notificationsDisabled": {
+    "message": "Bildirimler devre dışı bırakılmış veya uzantının bildirimlere erişimi yok! Hatalar veya uyarılarla ilgili önemli bildirimleri kaçırabilirsiniz!"
+  },
+  "errorAttemptVote": {
+    "message": "Maksimum oy deneme sayısı aşıldı, $error$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "voteMode": {
+    "message": "Oylama modunu zorla ayarla"
+  },
+  "start": {
+    "message": "Uzantı başlatılıyor v$version$",
+    "placeholders": {
+      "version": {
+        "content": "$1"
+      }
+    }
+  },
+  "suspended": {
+    "message": "Uzantı askıya alındı"
+  },
+  "errordb": {
+    "message": "$db$ veritabanında hata: $error$",
+    "placeholders": {
+      "db": {
+        "content": "$1"
+      },
+      "error": {
+        "content": "$2"
+      }
+    }
+  },
+  "errordbTitle": {
+    "message": "$db$ veritabanında hata",
+    "placeholders": {
+      "db": {
+        "content": "$1"
+      }
+    }
+  },
+  "errorSelectSiteRating": {
+    "message": "'Sıralama Sitesi' yanlış belirtilmiş, listeden ihtiyacınız olanı seçin"
+  },
+  "clearLogs": {
+    "message": "Günlükleri temizle"
+  },
+  "clearingLogs": {
+    "message": "Günlükler temizleniyor"
+  },
+  "clearedLogs": {
+    "message": "Günlükler başarıyla temizlendi"
+  },
+  "deleteAll": {
+    "message": "Tümünü Sil"
+  },
+  "deleteAllRating": {
+    "message": "Bu sıralamadaki tüm eklenmiş projeleri gerçekten silmek istiyor musunuz?"
+  },
+  "notGrantUrl": {
+    "message": "Uzantıya oy sitelerine erişim izni vermediniz, ekleme yapılamıyor"
+  },
+  "grantUrl": {
+    "message": "Uzantıya oy sitelerine erişim izni verin"
+  },
+  "grant": {
+    "message": "İzin ver"
+  },
+  "permissions": {
+    "message": "İzinler"
+  },
+  "granted": {
+    "message": "Verildi"
+  },
+  "notgranted": {
+    "message": "Verilmedi"
+  },
+  "oldSettings": {
+    "message": "Eski sürüm ($old$) ayarları algılandı, yeni sürüme ($new$) güncelleniyor",
+    "placeholders": {
+      "old": {
+        "content": "$1"
+      },
+      "new": {
+        "content": "$2"
+      }
+    }
+  },
+  "randomizeInput": {
+    "message": "Rastgeleleştirme sınırlarını (min ve maks) milisaniye cinsinden belirtin"
+  },
+  "errorCaptcha": {
+    "message": "Captcha hatası: $error$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "passageCaptcha": {
+    "message": "Uyarı! Bu sıralama sitesinde reCAPTCHA/hCaptcha kullanılıyor; sık sık manuel captcha (görsel seçme) çözmeniz isteniyorsa bu sorunu nasıl çözeceğinizi şuradan öğrenebilirsiniz: "
+  },
+  "here": {
+    "message": "buradan"
+  },
+  "notRegVK":{
+    "message": "VKontakte yetkilendirme hatası: Kayıt tamamlanmamış (telefon numarası belirtilmemiş görünüyor)"
+  },
+  "version": {
+    "message": "Sürüm: "
+  },
+  "min": {
+    "message": "Minimum"
+  },
+  "max": {
+    "message": "Maksimum"
+  },
+  "translated": {
+    "message": "Türkçe çeviri: @AFEGaming (github)"
+  },
+  "notSupportedGroupTabs": {
+    "message": "Görünüşe göre tarayıcınız sekme gruplandırmayı desteklemiyor"
+  },
+  "projectDeleted": {
+    "message": "Proje kullanıcı tarafından silindi"
+  },
+  "banAttention": {
+    "message": "Dikkat! Bu sitede otomatik oylama nedeniyle engellenme vakaları görüldü; lütfen bu sitede otomatik oylamayı dikkatli kullanın, bildirimleri ve hataları takip edin. Eğer engellenirseniz, site sahibi otomatik oylamayı tespit eden yeni bir yöntem geliştirmiş demektir, lütfen uzantı geliştiricisine bildirin!"
+  },
+  "rewardAttention": {
+    "message": "Dikkat! Belirttiğiniz parametrelerle oylamadan ödül alamayacaksınız! Karşılığında bir şey almayacaksanız oy vermenin anlamı ne?"
+  },
+  "closedTab": {
+    "message": "Görünüşe göre uzantının otomatik oy verdiği sekmeyi kapattınız"
+  },
+  "restart": {
+
+    "message": "Oylamayı yeniden başlat"
+  },
+  "restarted": {
+    "message": "Oy yeniden başlatılmak üzere gönderildi"
+  },
+  "disabledUseRemoteCode": {
+    "message": "Uzak kod kullanımını devre dışı bırak"
+  },
+  "disabledUseRemoteCodeTooltip": {
+    "message": "Bazı site sahipleri bu uzantıyla aktif olarak mücadele ediyor ve onu bozmaya çalışıyor. Uzantı artık uzak kod kullanıyor; bu sayede uzantıyı güncellemenize gerek kalmadan kod her zaman güncel kalır. Uzak kod kullanımını devre dışı bırakırsanız hatalarla karşılaşabilirsiniz, bunu önermiyoruz. Bu seçenek daha çok geliştiricinin yerel kodu hata ayıklaması için tasarlanmıştır."
+  },
+  "rejectDelete": {
+    "message": "Oylama sürerken silinemez, oylama takılı kaldıysa uzantıyı yeniden başlatın"
+  },
+  "disabledSendErrorSentry": {
+    "message": "Uzantı geliştiricisine hata raporu göndermeyi devre dışı bırak"
+  },
+  "disabledSendErrorSentryTooltip": {
+    "message": "Bazı hatalarda uzantı, Sentry.io hizmeti aracılığıyla geliştiriciye bir hata raporu gönderir. Bu rapor hata ayrıntılarını, sitenin ekran görüntüsünü (png ve html olarak) ve ayar bilgilerinizi (kullanıcı adınız, oy verdiğiniz site ve ayarlar) içerir. Bunu devre dışı bırakabilirsiniz"
+  },
+  "expertMode": {
+    "message": "Gelişmiş kullanıcıyım"
+  },
+  "expertModeTooltip": {
+    "message": "Gelişmiş ayarlara erişim kazanırsınız; bu özellik bilgisayarlara ve teknik ayrıntılara hakim kullanıcılar için tasarlanmıştır."
+  },
+  "link": {
+    "message": "Oylama bağlantısı"
+  },
+  "linkPlaceholder": {
+    "message": "Oylama bağlantısını buraya yapıştırın"
+  },
+  "errorLink": {
+    "message": "$url$ uzantı tarafından desteklenmiyor. Burada projenin (sunucunun) kendi sitesine değil, oylama (izleme) sitesine ait bir bağlantı belirtmeniz gerektiğini unutmayın. Ayrıca manuel ekleme modunu da deneyebilirsiniz (sağ alttaki anahtar)",
+    "placeholders": {
+      "url": {
+        "content": "$1"
+      }
+    }
+  },
+  "switchAddMode": {
+    "message": "Manuel mod"
+  },
+  "storageUsed": {
+    "message": "Kullanılan depolama: $value$ $unit$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      },
+      "unit": {
+        "content": "$2"
+      }
+    }
+  },
+  "edit": {
+    "message": "Düzenle"
+  },
+  "confirmNow": {
+    "message": "Bu proje şu anda oy veriyor; bu işlem, devam eden oylamayı iptal edecek. Yine de oylamayı yeniden başlatmak istiyor musunuz?"
+  },
+  "confirmQueue": {
+    "message": "Oylama kuyruğunda şu anda oy veren bir proje var; bu işlem devam eden oylamayı iptal edecek. Yine de oylamayı yeniden başlatmak istiyor musunuz?"
+  },
+  "canceledVote": {
+    "message": "Oy kullanıcı tarafından iptal edildi"
+  },
+  "projectRestarted": {
+    "message": "Oylama kullanıcı tarafından yeniden başlatıldı"
+  },
+  "restartInQueue": {
+    "message": "Bu proje oylama kuyruğunda, yeniden başlatılamaz."
+  },
+  "save": {
+    "message": "Kaydet"
+  },
+  "cancel": {
+    "message": "İptal"
+  },
+  "editTitle": {
+    "message": "Mevcut projeyi düzenleme"
+  },
+  "operaAttention": {
+    "message": "Dikkat! Opera tarayıcısını kullandığınızı tespit ettik; bu tarayıcıda Google captcha'ya erişimde sorun yaşanıyor. Uzantıya Google captcha erişimi vermek için lütfen aşağıdaki talimatları izleyin"
+  },
+  "errorLinkParam": {
+    "message": "Verdiğiniz bağlantıdan $param$ parametresi alınamadı, büyük ihtimalle eksik bir bağlantı girdiniz. Ayrıca manuel modu da deneyebilirsiniz (sağ alttaki anahtar)",
+    "placeholders": {
+      "param": {
+        "content": "$1"
+      }
+    }
+  },
+  "cooldownVote": {
+    "message": "Oylama zaman aşımı (ms)"
+  },
+  "timeoutTooltip": {
+    "message": "Aynı oy (izleme) sitesinde birden fazla proje (sunucu) için oy veriyorsanız, bir oylama bittiğinde uzantı bir sonraki projeye geçmeden önce belirtilen süre kadar bekler"
+  },
+  "timeoutErrorTooltip": {
+    "message": "Bir oylama hatası oluşursa uzantı bir sonraki denemeye kadar belirtilen süre kadar bekler"
+  },
+  "timeoutVoteTooltip": {
+    "message": "Oylama çok uzun sürerse uzantı belirtilen süreden sonra oylamayı yeniden başlatır"
+  },
+  "disabledRestartOnTimeout": {
+    "message": "Oylama çok uzun sürdüğünde yeniden başlatmayı devre dışı bırak"
+  },
+  "monday": {
+    "message": "Pazartesi"
+  },
+  "tuesday": {
+    "message": "Salı"
+  },
+  "wednesday": {
+    "message": "Çarşamba"
+  },
+  "thursday": {
+    "message": "Perşembe"
+  },
+  "friday": {
+    "message": "Cuma"
+  },
+  "saturday": {
+    "message": "Cumartesi"
+  },
+  "sunday": {
+    "message": "Pazar"
+  },
+  "notSupportedBrowser": {
+    "message": "Opera, uzantı tarafından desteklenmiyor"
+  },
+  "notSupportedBrowserContent1": {
+    "message": "Tarayıcınız uzantı tarafından desteklenmiyor. Lütfen başka bir Chromium tabanlı tarayıcı kullanın (örneğin Google Chrome, Microsoft Edge, Vivaldi, Yandex Browser vb.)"
+  },
+  "notSupportedBrowserContent2": {
+    "message": "Opera neden uzantı tarafından desteklenmiyor? Bunun birçok nedeni var: sekme gruplandırma desteği yok, Google reCAPTCHA'ya erişim yok, File System Access API desteği yok, arka planda çalışma desteği yok (tüm sekmeler kapalıyken), opera.addons.com üzerinde etkinlik yok (uzantıyı orada yayınlamak mümkün değil) ve diğer birçok küçük sorun"
+  },
+  "deleteExtension": {
+    "message": "Uzantıyı kaldır"
+  },
+  "limitedModeButton1": {
+    "message": "Sınırlamalara rağmen uzantıyı Opera'da kullanmak istiyorum"
+  },
+  "areYouSure": {
+    "message": "Emin misiniz?"
+  },
+  "limitedModeContent": {
+    "message": "Bu uzantıyı Opera tarayıcısında kullanmadan önce, uzantının sınırlı modda çalışacağını anlamalısınız:"
+  },
+  "limitedModeContent1": {
+    "message": "Uzantı tarafından açılan sekmeler gruplandırılmayacaktır ve hangi sekmenin uzantıya ait olduğunu ayırt edemezsiniz. Lütfen oylama sürecine müdahale etmeyin (uzantının manuel captcha çözmenizi istediği durumlar hariç); bu hatalara yol açabilir"
+  },
+  "limitedModeContent2": {
+    "message": "Tarayıcınız arka planda çalışmayacaktır; yani oylama zamanı geldiğinde tarayıcınız kapalıysa (açık sekme yoksa), tarayıcıyı açana kadar oylama başlamaz."
+  },
+  "limitedModeContent3": {
+    "message": "Uzantının Google captcha'ya erişimi yoktur, bu erişimi manuel olarak vermeniz gerekir; aksi takdirde uzantı 'Ben robot değilim' kutusuna tıklayamaz. Google captcha erişiminin nasıl verileceğini bu kılavuzda öğrenebilirsiniz: "
+  },
+  "limitedModeButton2": {
+    "message": "Her şeyi okudum, tüm talimatları izledim ve uzantının sınırlı modda çalışacağını anladım"
+  },
+  "waitSeconds": {
+    "message": "$seconds$ saniye bekleyin",
+    "placeholders": {
+      "seconds": {
+        "content": "$1"
+      }
+    }
+  },
+  "confirmUninstallSelf": {
+    "message": "Gerçekten kaldırmak istiyor musunuz? Tüm uzantı ayarları kalıcı olarak silinecektir."
+  },
+  "lagServiceWorker": {
+    "message": "Service Worker (uzantının arka plan işlemi) ile iletişim kurulamıyor gibi görünüyor, muhtemelen donmuş. Uzantıyı yeniden başlatmayı deneyelim mi?"
+  },
+  "restartExtension": {
+    "message": "Uzantıyı yeniden başlat"
+  },
+  "confirmRestartExtension": {
+    "message": "Uzantı yeniden başlatılsın mı? Yeniden başlattıktan sonra ayarlar kapanacaktır ve manuel olarak tekrar açılmaları gerekecektir"
+  },
+  "requiredConfirmTOS": {
+    "message": "Site bir şeyi onaylamanızı istiyor"
+  },
+  "tooManyVoteAttempts": {
+    "message": "Aynı anda çok fazla oy verme denemesi yapıldı, bir şeyler bozulmuş görünüyor. Bu hatayı uzantı geliştiricisine bildirin"
+  },
+  "access": {
+    "message": "Erişim izni ver"
+  },
+  "alertFocusedTab": {
+    "message": "Uyarı! Bu sıralama sitesinde uzantı sekmesinin aktif (odaklanmış) olması gerekiyor; otomatik oylama başladığında uzantı otomatik olarak sekmeye geçer, bu da dikkatinizi dağıtabilir"
+  },
+  "nickWithSpace": {
+    "message": "Kullanıcı adınızda boşluk bulundu"
+  },
+  "nickWithSpaceConfirm": {
+    "message": "Kullanıcı adınızda boşluk bulundu, yine de boşluklu kullanıcı adıyla eklemek istiyor musunuz?"
+  },
+  "notSupportedSiteRating": {
+    "message": "Görünüşe göre belirttiğiniz parametrelere göre uzantı $rating$ desteğini sağlamıyor, verilerin doğru girildiğinden emin misiniz?",
+    "placeholders": {
+      "rating": {
+        "content": "$1"
+      }
+    }
+  },
+  "usedTranslator": {
+    "message": "Tarayıcının yerleşik çevirmenini kullandığınız görünüyor, lütfen çevirmeni devre dışı bırakın; uzantının çalışmasını engelliyor. Durum böyle değilse ve çevirmeni devre dışı bıraktıysanız uzantı geliştiricisine bildirin"
+  },
+  "failParseUrlFastAdd": {
+    "message": "$rating$ sıralaması bulunamadı, bu hatayı $site$ sitesinin sahibine bildirin",
+    "placeholders": {
+      "rating": {
+        "content": "$1"
+      },
+      "site": {
+        "content": "$2"
+      }
+    }
+  },
+  "captchaPassedDouble": {
+    "message": "Captcha iki kez çözülmüş görünüyor ve bu iyi bir durum değil; sayfa captcha çözülmeden önce yüklenmiş olabilir veya captcha'da bir sorun yaşanmış olabilir. Yardım için uzantı geliştiricisiyle iletişime geçin."
+  },
+  "notReadyInject": {
+    "message": "Sekme, uzantı henüz hazır değilken yüklenmeye başlamış görünüyor; bu durum oylama hatalarına yol açabilir"
+  },
+  "siteError": {
+    "message": "Site bir hata döndürdü: $error$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "disabledSite": {
+    "message": "Uzantı tarafından geçici olarak devre dışı bırakıldı. Neden: $reason$",
+    "placeholders": {
+      "reason": {
+        "content": "$1"
+      }
+    }
+  },
+  "never": {
+    "message": "Asla"
+  }
+}
